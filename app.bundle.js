@@ -146,9 +146,18 @@ const routes=[{id:"home",label:"Accueil"},{id:"collections",label:"Collections"}
 const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n);
 const formats=[{id:"small",name:"Small"},{id:"medium",name:"Medium"},{id:"large",name:"Large"}];
 const commerce={
- mode:"demo",
+ mode:"live",
  contactEmail:"jphkkrysv@gmail.com",
  etsyUrl:"https://www.etsy.com/shop/SoftGlowIcons",
+ instagramUrl:"https://www.instagram.com/snxcreart",
+ tiktokUrl:"https://www.tiktok.com/@snx.studio1",
+ etsyListings:{
+  "brume":{url:"https://www.etsy.com/fr/listing/4585560770/brume-100-icones-iphone-pastel-sauge-et",price:3.60},
+  "galet":{url:"https://www.etsy.com/fr/listing/4585551187/galet-100-icones-iphone-beige-et-gris",price:3.60},
+  "amethyste":{url:"https://www.etsy.com/fr/listing/4585568591/amethyste-opale-150-icones-iphone-violet",price:7.20},
+  "saphir":{url:"https://www.etsy.com/fr/listing/4585570434/saphir-perle-150-icones-iphone-bleu",price:7.20},
+  "jade-premium":{url:"https://www.etsy.com/fr/listing/4585562153/jade-imperial-150-icones-iphone-vert",price:7.20}
+ },
  legalOwner:"SnX-StuDiO KIM",
  legalAddress:"Montpellier, France"
 };
@@ -15126,7 +15135,10 @@ function createDialogs(ctx){
  }
  function checkout(){
   const t=ctx.theme();
-  const body=`<div class="pack-preview"><img data-protected src="${t.wallpapers[0].thumb||t.cover}" alt="Aperçu ${escapeHTML(t.name)}" draggable="false"><div><h3>${escapeHTML(t.name)}</h3><strong>${t.price===null?"Prix à définir":money(t.price)}</strong>${t.price!==null?'<small>Prix indicatif — le prix ferme est sur Etsy</small>':""}</div></div><div class="demo-note"><strong>Aperçu interactif</strong><p>Ce Studio permet d’essayer le thème sur un téléphone virtuel. La commande se fait sur notre boutique Etsy.</p></div><div class="pack-content"><h3>Contenu du pack</h3><ul><li>${t.wallpapers.length} visuel${t.wallpapers.length>1?"s":""} de fond d’écran</li>${t.icons.length?`<li>${t.icons.length} icônes du thème</li>`:'<li>Icônes du thème : à fournir</li>'}<li>${t.widgets.length?t.widgets.length+" aperçus de widgets (web ou images)":"Aucun widget standard dans les fichiers reçus"}</li></ul><p><strong>Guide d’installation détaillé inclus</strong><br>Icônes et fonds prêts à poser via l’app Raccourcis, sans jailbreak.</p></div><a class="primary pay-button" href="${escapeHTML(commerce.etsyUrl)}" target="_blank" rel="noopener">Voir ce pack sur Etsy →</a>${legalBody()}`;
+  const listing=commerce.etsyListings?.[t.id];
+  const price=listing?listing.price:t.price;
+  const buyUrl=listing?listing.url:commerce.etsyUrl;
+  const body=`<div class="pack-preview"><img data-protected src="${t.wallpapers[0].thumb||t.cover}" alt="Aperçu ${escapeHTML(t.name)}" draggable="false"><div><h3>${escapeHTML(t.name)}</h3><strong>${price===null?"Bientôt en vente":money(price)}</strong>${price!==null?'<small>Prix Etsy TVA incluse — widget personnalisé offert</small>':""}</div></div><div class="demo-note"><strong>Aperçu interactif</strong><p>Ce Studio permet d’essayer le thème sur un téléphone virtuel. La commande se fait sur notre boutique Etsy.</p></div><div class="pack-content"><h3>Contenu du pack</h3><ul><li>${t.wallpapers.length} visuel${t.wallpapers.length>1?"s":""} de fond d’écran</li>${t.icons.length?`<li>${t.icons.length} icônes du thème</li>`:'<li>Icônes du thème : à fournir</li>'}<li>${t.widgets.length?t.widgets.length+" aperçus de widgets (web ou images)":"Aucun widget standard dans les fichiers reçus"}</li></ul><p><strong>Guide d’installation détaillé inclus</strong><br>Icônes et fonds prêts à poser via l’app Raccourcis, sans jailbreak.</p></div><a class="primary pay-button" href="${escapeHTML(buyUrl)}" target="_blank" rel="noopener">${listing?"Acheter ce pack sur Etsy":"Voir la boutique Etsy"} →</a>${legalBody()}`;
   return open("Obtenir le pack",body,"purchase");
  }
  function iconPreview(icon,onApply){
